@@ -32,6 +32,7 @@ services:
       OCS_DB_USER: ocs
       OCS_DB_PASS: ${OCS_DB_PASS}
       OCS_SSL_ENABLED: 0
+      AUTH_TYPE: "1"
     ports:
       - "${OCS_HTTP_PORT:-8080}:80"
     volumes:
