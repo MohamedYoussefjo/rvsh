@@ -1,0 +1,52 @@
+# =============================================================================
+#  OCS Inventory NG pour RVSH — déployé sur hostroot par scripts/deploy_ocs.sh
+#  Les mots de passe viennent du fichier .env (généré automatiquement).
+#  Interface web : http://<hostroot>:8080/ocsreports
+#  Agents        : http://<hostroot>:8080/ocsinventory
+#  API REST      : http://<hostroot>:8080/ocsapi/v1/...
+# =============================================================================
+services:
+  ocsdb:
+    image: mysql:8.0
+    container_name: rvsh-ocsdb
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${OCS_DB_ROOT_PASS}
+      MYSQL_DATABASE: ocsweb
+      MYSQL_USER: ocs
+      MYSQL_PASSWORD: ${OCS_DB_PASS}
+    volumes:
+      - ocsdb-data:/var/lib/mysql
+    networks: [ocsnet]
+
+  ocsapplication:
+    image: ocsinventory/ocsinventory-docker-image:${OCS_IMAGE_TAG:-latest}
+    container_name: rvsh-ocs
+    restart: unless-stopped
+    depends_on: [ocsdb]
+    environment:
+      OCS_DB_SERVER: ocsdb
+      OCS_DB_PORT: 3306
+      OCS_DB_NAME: ocsweb
+      OCS_DB_USER: ocs
+      OCS_DB_PASS: ${OCS_DB_PASS}
+      OCS_SSL_ENABLED: 0
+    ports:
+      - "${OCS_HTTP_PORT:-8080}:80"
+    volumes:
+      - ocs-perlcomdata:/etc/ocsinventory-server
+      - ocs-reportsdata:/usr/share/ocsinventory-reports/ocsreports/extensions
+      - ocs-varlibdata:/var/lib/ocsinventory-reports
+      - ocs-httpdconf:/etc/apache2/conf-available
+    networks: [ocsnet]
+
+volumes:
+  ocsdb-data:
+  ocs-perlcomdata:
+  ocs-reportsdata:
+  ocs-varlibdata:
+  ocs-httpdconf:
+
+networks:
+  ocsnet:

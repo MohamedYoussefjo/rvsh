@@ -1,0 +1,9 @@
+# Données d'exécution : ne jamais versionner
+*.db
+*.db-wal
+*.db-shm
+rvsh-server/logs/
+rvsh-server/backups/
+rvsh-server/config/known_hosts
+rvsh-server/docker/.env
+rvsh-client/logs/
