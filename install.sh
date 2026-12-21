@@ -156,11 +156,25 @@ chmod 644 /etc/cron.d/rvsh
 ok "cron : vérification toutes les 5 min, sauvegarde à 2h30"
 
 # --- 8. OCS Inventory ------------------------------------------------------------------
+# --- 8. OCS Inventory ------------------------------------------------------------------
 step "8/8 OCS Inventory"
+
 if (( WITH_OCS )); then
+
+    # 1. Start OCS containers
+    step "8.1 Démarrage des conteneurs OCS"
     bash "$SERVER_DIR/scripts/deploy_ocs.sh" up
+
+    # 2. Restore install.php inside OCS container
+    step "8.2 Installation du fichier install.php"
+    bash "$SERVER_DIR/scripts/init_ocs_installer.sh"
+
+    # 3. Initialize / verify OCS MySQL database
+    step "8.3 Initialisation de la base MySQL OCS"
+    bash "$SERVER_DIR/scripts/init_dbocs.sh"
+
 else
-    echo "Non demandé (relancer avec --with-ocs, ou : sudo $SERVER_DIR/scripts/deploy_ocs.sh up)"
+    echo "Non demandé (relancer avec --with-ocs)"
 fi
 
 cat <<EOF
