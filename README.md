@@ -250,3 +250,6 @@ supplémentaire.
 
   Avant de lancer le script .ps1 : Set-ExecutionPolicy -Scope Process Bypass
   et la clé publique a copier se trouve dans : cat /var/lib/rvsh/.ssh/vmware_windows.pub
+  Il faut aussi verifier le bon fonctionnement de vmrrest.exe :
+  Get-ScheduledTask -TaskName "RVSH VMware REST API"
+  Test-NetConnection 127.0.0.1 -Port 8697 + verificatino sur linux du tunnel avec sudo systemctl status rvsh-vmware-tunnel 
