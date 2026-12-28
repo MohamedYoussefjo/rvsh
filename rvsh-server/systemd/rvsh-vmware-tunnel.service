@@ -1,0 +1,25 @@
+[Unit]
+Description=RVSH VMware REST API SSH Tunnel
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=rvsh
+Group=rvsh
+
+ExecStart=/usr/bin/ssh -N -T \
+    -i /var/lib/rvsh/.ssh/vmware_windows \
+    -o BatchMode=yes \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=30 \
+    -o ServerAliveCountMax=3 \
+    -o StrictHostKeyChecking=yes \
+    -L 127.0.0.1:8697:127.0.0.1:8697 \
+    medus@192.168.167.1
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
