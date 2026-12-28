@@ -35,6 +35,16 @@ ${C_BLD}Commandes d'administration RVSH${C_RST}
     run <machine|m1,m2|all> <commande>          exécuter sur une ou plusieurs machines
     transfer list [pending] | approve <id> | reject <id>
     backup                                      sauvegarder base et configuration
+  ${C_CYA}VMware Workstation${C_RST}
+    vm list                                     lister les VM
+    vm info <ID>                                détails d'une VM
+    vm status <ID>                              état actuel d'une VM
+    vm start <ID>                               démarrer
+    vm stop <ID>                                arrêt propre
+    vm force-stop <ID>                          arrêt forcé
+    vm suspend <ID>                             suspendre
+    vm clone <ID> <nom>                         cloner
+    vm delete <ID>                              supprimer avec confirmation
   ${C_CYA}Divers${C_RST}
     connect <machine>                           ouvrir un shell RVSH sur une machine
     help, clear, exit
@@ -111,6 +121,7 @@ admin_dispatch() {
             esac ;;
         backup)    backup_run ;;
         connect)   ( shell_run "$sub" ) ;;
+        vm) vmware_dispatch "${w[@]:1}" ;;
         *)         msg_err "Commande inconnue : $cmd (tapez « help »)"; return 1 ;;
     esac
 }

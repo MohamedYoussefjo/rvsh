@@ -38,7 +38,7 @@ KNOWN_HOSTS=${KNOWN_HOSTS:-$RVSH_HOME/config/known_hosts}
 # --- Modules -------------------------------------------------------------------
 source "$RVSH_HOME/modules/common.sh"
 source "$RVSH_HOME/database/db.sh"
-for _m in logs users hosts permissions sessions inventory automation connect admin; do
+for _m in logs users hosts permissions sessions inventory automation connect vmware admin; do
     # shellcheck disable=SC1090
     source "$RVSH_HOME/modules/$_m.sh" || { echo "Module manquant : $_m" >&2; exit 1; }
 done
