@@ -249,3 +249,4 @@ supplémentaire.
 
 
   Avant de lancer le script .ps1 : Set-ExecutionPolicy -Scope Process Bypass
+  et la clé publique a copier se trouve dans : cat /var/lib/rvsh/.ssh/vmware_windows.pub
