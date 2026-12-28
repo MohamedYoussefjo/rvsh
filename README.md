@@ -245,3 +245,7 @@ supplémentaire.
 - Les points d'accès de l'API OCS (`/ocsapi/v1/...`) et l'image Docker sont à
   vérifier selon la version d'OCS installée. Si l'API ne répond pas, RVSH
   bascule automatiquement sur la collecte SSH.
+
+
+
+  Avant de lancer le script .ps1 : Set-ExecutionPolicy -Scope Process Bypass
