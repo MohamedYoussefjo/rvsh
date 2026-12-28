@@ -5,7 +5,7 @@
 #  Rejouable sans risque : ne recrée pas la base, n'écrase pas la
 #  configuration, ne régénère pas les clés existantes.
 #
-#  Usage : sudo ./install.sh [--with-ocs] [--prefix /opt/rvsh]
+# Usage : sudo ./install.sh [--with-ocs] [--with-vmware] [--prefix /opt/rvsh]
 #
 #  Étapes :
 #   1. vérification du système et des privilèges
@@ -22,12 +22,14 @@ set -euo pipefail
 SRC=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 PREFIX=/opt/rvsh
 WITH_OCS=0
+WITH_VMWARE=0
 SVC_USER=rvsh
 SVC_HOME=/var/lib/rvsh
 
 while (( $# )); do
     case $1 in
         --with-ocs) WITH_OCS=1 ;;
+        --with-vmware) WITH_VMWARE=1 ;;
         --prefix)   PREFIX=${2:?}; shift ;;
         -h|--help)  sed -n '2,22p' "$0"; exit 0 ;;
         *) echo "Option inconnue : $1" >&2; exit 1 ;;
@@ -175,6 +177,16 @@ if (( WITH_OCS )); then
 
 else
     echo "Non demandé (relancer avec --with-ocs)"
+fi
+
+# --- 9. VMware Workstation ------------------------------------------------
+step "9/9 Intégration VMware Workstation"
+
+if (( WITH_VMWARE )); then
+    bash "$SERVER_DIR/scripts/install_vmware.sh"
+else
+    echo "Intégration VMware non demandée."
+    echo "Relancer avec --with-vmware pour l'activer."
 fi
 
 cat <<EOF
